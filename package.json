@@ -1,0 +1,39 @@
+{
+  "name": "revive-backend",
+  "version": "1.0.0",
+  "module": "src/index.ts",
+  "type": "module",
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/jsonwebtoken": "^9.0.6",
+    "@types/node": "^20.14.4",
+    "@types/uuid": "^9.0.8",
+    "ini": "^4.1.3"
+  },
+  "peerDependencies": {
+    "typescript": "^5.4.5"
+  },
+  "dependencies": {
+    "@types/ini": "^4.1.1",
+    "axios": "^1.7.2",
+    "bun-socket": "^0.0.1",
+    "chalk": "^5.3.0",
+    "crypto": "^1.0.1",
+    "hono": "^4.4.6",
+    "jsonwebtoken": "^9.0.2",
+    "prompts": "^2.4.2",
+    "uuid": "^10.0.0"
+  },
+  "description": "Revive Backend — backend du launcher Revive (OGFN) / Revive launcher backend",
+  "author": "tggffoff",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tggffoff/Revive-backend.git"
+  },
+  "scripts": {
+    "start": "bun run src/index.ts",
+    "build": "bun build src/index.ts --compile --outfile dist/Revive-Backend",
+    "build:win": "bun build src/index.ts --compile --target=bun-windows-x64 --windows-icon=assets/revive.ico --windows-title=\"Revive Backend\" --windows-publisher=\"Revive\" --windows-version=1.0.0.0 --windows-description=\"Revive Backend\" --outfile dist/Revive-Backend.exe"
+  }
+}
