@@ -80,10 +80,14 @@ jobs:
         run: |
           TAG="v${{ steps.version.outputs.version }}"
           ZIP="Revive-Backend-v${{ steps.version.outputs.version }}-win-x64.zip"
+          # Copie sans version : lien stable utilisé par le setup/launcher Revive
+          # (releases/latest/download/Revive-Backend-win-x64.zip)
+          cp "$ZIP" Revive-Backend-win-x64.zip
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" "$ZIP" dist/Revive-Backend.exe --clobber
+            gh release upload "$TAG" "$ZIP" Revive-Backend-win-x64.zip dist/Revive-Backend.exe --clobber
+            gh release edit "$TAG" --latest
           else
-            gh release create "$TAG" "$ZIP" dist/Revive-Backend.exe \
+            gh release create "$TAG" "$ZIP" Revive-Backend-win-x64.zip dist/Revive-Backend.exe \
               --title "Revive Backend $TAG" \
               --notes "Revive Backend $TAG — téléchargez le .zip (exe + dossiers) / download the .zip (exe + folders). Extract it, then run Revive-Backend.exe." \
               --target "${{ github.sha }}" --latest
